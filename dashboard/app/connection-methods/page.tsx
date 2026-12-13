@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
 import { BenchNav } from "@/components/bench-nav";
 import { ConnectionMethodBench } from "@/components/connection-method-bench";
+import { benchmarkMetadata } from "@/lib/benchmark-metadata";
 
-export const metadata: Metadata = {
-  title: "Connection Method Benchmark | Neon Benchmarks",
+export const metadata = benchmarkMetadata({
+  path: "/connection-methods",
+  title: "Postgres connection methods | Neon Benchmarks",
   description:
-    "Compare query latency across the Data API, the Neon serverless driver, and node-postgres against the same Neon database.",
-};
+    "Run the same query on Neon Postgres with the Data API, the Neon serverless driver, and node-postgres. Compare server and end-to-end latency.",
+  image: "connection-methods.png",
+  alt: "Connection methods chart comparing four ways to query Neon Postgres.",
+});
 
 export default function ConnectionMethodsPage() {
   return (
